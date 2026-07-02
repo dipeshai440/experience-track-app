@@ -1,0 +1,69 @@
+expensess = []
+
+
+try:
+    def add_expense():
+        while True:
+            print("-------------  Expenses tracker -------------")
+            print("========== MENU ===========")
+            print("Enter the details for the expense:")
+            print("1. ADD Expencse ")
+            print("2. viwe expense ditel ")
+            print("3. viwe total enpense amount ")
+            print("4. exit ")
+            
+                    
+            try:
+                choice = int(input("\nEnter your choice (1-4): "))
+            except ValueError:
+                print("Please enter a valid number!")
+                continue
+
+            
+            if(choice == 1):
+                    date = input("Enter the date of the expense (DD-MM-YYYY): ")
+                    activity = input("Enter the activity for the expense: ")
+                    description = input("Enter the description for the expense: ")
+                    amount = float(input("Enter the amount for the expense: "))
+                        
+                                    
+                    expense = {
+                                "date": date,
+                                "activity": activity,
+                                "description": description,
+                                "amount": amount
+                                }
+                                    
+                    expensess.append(expense)
+                    print("Expense added successfully!")
+                        
+
+            elif (choice == 2):
+
+                if not expense:
+                    print("No expenses found!")
+                else:
+                    print("\n--- All Expenses ---")
+                                                
+                    for index, item in enumerate(expensess, 1):
+                      print(f"{index}. Date: {item['date']} | Activity: {item['activity']} | Description: {item['description']} | Amount: {item['amount']}")
+                                
+
+            elif (choice == 3):
+                        total_amount = sum(expense['amount'] for expense in expensess)
+                        print(f"Your total expense amount is: {total_amount}")
+
+            elif (choice == 4):
+                print("====== thank you for useing expense tracker app ======")
+                break    
+
+            else:
+                print("pleasa entre coreect option....")
+            
+
+except ValueError:
+    print("Please enter a valid number!")
+           
+                          
+track = add_expense()    
+print(track)
